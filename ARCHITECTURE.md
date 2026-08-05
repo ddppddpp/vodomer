@@ -56,7 +56,7 @@
 │               #3    LINUX BOX (Can be the same as #1)                      │
 │                                                                            │
 │  ┌──────────────────────────────────────────┐                              │
-│  │  /opt/sofiyskavoda/ha-submit.sh          │                              │
+│  │  /opt/vodomer/ha-submit.sh               │                              │
 │  │  1. Set PLAYWRIGHT_BROWSER + PATH        │                              │
 │  │  2. Run submit-readings.js <v1> <v2>     │                              │
 │  │  3. Parse exit code                      │                              │
@@ -88,7 +88,7 @@
 │  └─────────────────────┬────────────────────┘                              │
 │                        │                                                   │
 │  ┌─────────────────────▼────────────────────┐                              │
-│  │  /var/log/sofiyskavoda.log               │                              │
+│  │  /var/log/vodomer.log                    │                              │
 │  │  [Mon 06 Jul ...] Starting: meter1=...   │                              │
 │  │  [Mon 06 Jul ...] RESULT: Submission...  │                              │
 │  └──────────────────────────────────────────┘                              │

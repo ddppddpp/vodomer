@@ -24,7 +24,7 @@ npx playwright install chromium --with-deps   # skip on armv7l
 cp .env-example .env                          # then edit with real credentials
 bash install.sh
 ```
-This sets up a directory in /opt/sofiyskavoda where the execution scripts live.
+This sets up a directory in /opt/vodomer where the execution scripts live.
 
 ### Environment vars and how to get them
 
@@ -42,11 +42,11 @@ This sets up a directory in /opt/sofiyskavoda where the execution scripts live.
 ### Usage
 Submit a report by using the wrapper-script
 ```
-/opt/sofiyskavoda/ha-submit.sh <reading1> <reading2>
+/opt/vodomer/ha-submit.sh <reading1> <reading2>
 ```
 Then see the result in the log file
 ```
- $ tail -f /var/log/sofiyskavoda.log
+ $ tail -f /var/log/vodomer.log
  
 [Mon 06 Jul 2026 01:48:57 PM EEST] Starting: meter1=123 meter2=456
 Navigating to login page...

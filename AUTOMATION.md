@@ -26,18 +26,18 @@ Follow the installation instructions in [README.md](README.md).
 ### 2.1 Generate key on Home Assistant
 ```bash
 # From HA terminal add-on:
-ssh-keygen -t ed25519 -f /config/.ssh/sofiyskavoda_key -N ""
+ssh-keygen -t ed25519 -f /config/.ssh/vodomer_key -N ""
 ```
 
 ### 2.2 Copy public key to Linux box
 ```bash
-ssh-copy-id -i /config/.ssh/sofiyskavoda_key.pub user@linux-box-ip
+ssh-copy-id -i /config/.ssh/vodomer_key.pub user@linux-box-ip
 ```
 
 ### 2.3 Test SSH from HA
 ```bash
-ssh -i /config/.ssh/sofiyskavoda_key -o StrictHostKeyChecking=no user@linux-box-ip \
-  "/opt/sofiyskavoda/ha-submit.sh 123 456"
+ssh -i /config/.ssh/vodomer_key -o StrictHostKeyChecking=no user@linux-box-ip \
+  "/opt/vodomer/ha-submit.sh 123 456"
 ```
 
 ## Step 3: Home Assistant Configuration
@@ -46,12 +46,12 @@ ssh -i /config/.ssh/sofiyskavoda_key -o StrictHostKeyChecking=no user@linux-box-
 ```yaml
 shell_command:
   submit_water_readings: >
-    ssh -i /config/.ssh/sofiyskavoda_key
+    ssh -i /config/.ssh/sodomer_key
     -o StrictHostKeyChecking=no
     -o ConnectTimeout=30
     -o UserKnownHostsFile=/dev/null
     user@LINUX_BOX_IP
-    "/opt/sofiyskavoda/ha-submit.sh {{ meter1 }} {{ meter2 }}"
+    "/opt/vodomer/ha-submit.sh {{ meter1 }} {{ meter2 }}"
 ```
 
 ### 3.2 Create helper for tracking submission state
@@ -71,9 +71,9 @@ Use the [yaml example](example_ha_automation.yaml).
 ### 4.1 Log rotation on Linux box
 ```bash
 # Add to crontab
-0 0 1 * * echo "" > /var/log/sofiyskavoda.log
+0 0 1 * * echo "" > /var/log/vodomer.log
 ```
 ### 4.2 Monitor logs
 ```bash
-tail -f /var/log/sofiyskavoda.log
+tail -f /var/log/vodomer.log
 ```

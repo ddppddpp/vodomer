@@ -5,8 +5,8 @@
 
 set -euo pipefail
 
-APP_DIR="/opt/sofiyskavoda"
-LOG_FILE="/var/log/sofiyskavoda.log"
+APP_DIR="/opt/vodomer"
+LOG_FILE="/var/log/vodomer.log"
 SCRIPT_SRC="$(cd "$(dirname "$0")" && pwd)"
 
 echo "========================================"
@@ -202,11 +202,14 @@ echo "--- Creating wrapper script ---"
 
 cat > "$APP_DIR/ha-submit.sh" << WRAPPER
 #!/bin/bash
-# Sofiyskavoda submission wrapper
+# Vodomer submission wrapper
 # Usage: ./ha-submit.sh <reading1> <reading2>
 
-cd /opt/sofiyskavoda
-LOG="/var/log/sofiyskavoda.log"
+# can't we use the vraiables here?
+#cd /opt/sofiyskavoda
+#LOG="/var/log/sofiyskavoda.log"
+cd "$APP_DIR"
+LOG="$LOG_FILE"
 
 export PLAYWRIGHT_BROWSER="${BROWSER}"
 export PLAYWRIGHT_EXECUTABLE_PATH="${BROWSER_EXECUTABLE}"
